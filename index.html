@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Feedback Portal - Software Testing Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef3f8;color:#1f2937}
+.header{background:#0b2a55;color:white;padding:18px 30px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.header h1{margin:0;font-size:24px}.header span{font-size:13px;opacity:.9}
+.container{width:min(900px,92%);margin:35px auto}.card{background:white;border-radius:12px;padding:28px;margin-bottom:24px;box-shadow:0 5px 20px rgba(0,0,0,.10)}
+h2{margin-top:0;color:#0b2a55}label{display:block;margin:16px 0 6px;font-weight:bold}
+input,textarea{width:100%;padding:12px;border:1px solid #b8c3d1;border-radius:6px;font-size:15px;font-family:Arial,sans-serif}
+button{border:0;border-radius:6px;padding:12px 18px;font-size:15px;cursor:pointer;margin-top:15px;background:#0b2a55;color:white}
+.faq-item{padding:12px;background:#f1f6fc;border-radius:6px;margin-top:12px}
+#faqContent{display:none;margin-top:15px}.success{display:none;margin-top:15px;padding:12px;border-radius:5px;background:#eaf7ee;color:#16723b;border:1px solid #a9d8b8}
+.hint{margin-top:12px;font-size:13px;color:#667085}.footer{text-align:center;color:#667085;font-size:12px;margin:20px}
+</style>
+</head>
+<body>
+<header class="header"><h1>Online Feedback Portal</h1><span>Software Testing Practical</span></header>
+<main class="container">
+  <section class="card">
+    <h2>Frequently Asked Questions</h2>
+    <p>Click below to view common questions about submitting feedback.</p>
+    <button id="viewFAQ" type="button">View FAQ</button>
+    <div id="faqContent">
+      <div class="faq-item"><strong>Q: How do I submit feedback?</strong><p>A: Complete the feedback form and click Submit Feedback.</p></div>
+      <div class="faq-item"><strong>Q: Do I need to enter my email?</strong><p>A: Yes. Enter a valid email address in the Email field.</p></div>
+      <div class="faq-item"><strong>Q: What happens after submission?</strong><p>A: A confirmation message appears after the form is submitted.</p></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Feedback Form</h2>
+    <form id="feedbackForm">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your name" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required>
+      <label for="feedback">Feedback</label>
+      <textarea id="feedback" name="feedback" rows="5" placeholder="Write your feedback" required></textarea>
+      <button id="submitBtn" type="submit">Submit Feedback</button>
+    </form>
+    <div id="thankYouMessage" class="success" role="status">Thank You! Your feedback has been submitted successfully.</div>
+  </section>
+</main>
+<div class="footer">For Software Testing / Selenium automation practice only. This is a demo portal; it does not store or send feedback.</div>
+<script>
+document.getElementById('viewFAQ').addEventListener('click', function () {
+  document.getElementById('faqContent').style.display = 'block';
+});
+document.getElementById('feedbackForm').addEventListener('submit', function (event) {
+  event.preventDefault();
+  document.getElementById('thankYouMessage').style.display = 'block';
+});
+</script>
+</body>
+</html>
